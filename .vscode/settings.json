@@ -67,6 +67,6 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Last Station.slnx",
+    "dotnet.defaultSolution": "Last-Station.slnx",
     "dotnet.enableWorkspaceBasedDevelopment": false
 }
