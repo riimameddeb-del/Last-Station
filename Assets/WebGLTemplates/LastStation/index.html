@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
+    <title>Last Station — Run Through the Wild</title>
+    <style>
+      /* Le jeu prend toute la place disponible : la fenêtre itch.io ou le plein écran */
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #unity-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; background: #231F20; outline: none; }
+
+      /* Barre de chargement */
+      #chargement { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+                    width: min(60vw, 360px); text-align: center; color: #e8e2d0;
+                    font-family: Arial, Helvetica, sans-serif; font-size: 16px; letter-spacing: .05em; }
+      #chargement .barre { margin-top: 12px; height: 10px; border-radius: 5px; background: #3a352e; overflow: hidden; }
+      #chargement .remplissage { width: 0; height: 100%; background: #c9a24a; transition: width .2s; }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="chargement">
+      <div>LAST STATION — Chargement…</div>
+      <div class="barre"><div class="remplissage"></div></div>
+    </div>
+    <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+      var chargement = document.querySelector("#chargement");
+      var remplissage = document.querySelector("#chargement .remplissage");
+
+      createUnityInstance(canvas, {
+        arguments: [],
+        dataUrl: "Build/{{{ DATA_FILENAME }}}",
+        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+        codeUrl: "Build/{{{ CODE_FILENAME }}}",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      }, function (progress) {
+        remplissage.style.width = Math.round(progress * 100) + "%";
+      }).then(function (unityInstance) {
+        chargement.style.display = "none";
+        canvas.focus(); // le clavier marche tout de suite
+      }).catch(function (message) {
+        alert(message);
+      });
+
+      // Un clic dans le jeu lui redonne le clavier
+      canvas.addEventListener("pointerdown", function () { canvas.focus(); });
+    </script>
+  </body>
+</html>
