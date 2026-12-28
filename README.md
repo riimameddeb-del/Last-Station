@@ -13,6 +13,7 @@ Amy court à travers une gare abandonnée que la forêt a reprise : elle doit é
   - les **barrières** se sautent ;
   - les **murs bas** se passent en roulade.
 - **Chocs et ralentissement** : chaque choc contre un obstacle ralentit Amy et la caméra se rapproche. Au 4ᵉ choc, Amy est rattrapée et la partie est perdue. Sans nouveau choc pendant 30 secondes, elle retrouve toute sa marge.
+- **Saut dynamique** : Amy monte avec une gravité normale puis redescend plus vite, pour un saut plus nerveux. En l'air, la flèche ↓ (ou S) la fait **redescendre immédiatement** : pratique pour enchaîner sur une roulade.
 - **Difficulté progressive** : la vitesse augmente par paliers tous les 200 pas, jusqu'à une vitesse maximale. Les animations de course accélèrent avec elle.
 - **Score** : le nombre de pas parcourus et les pièces ramassées, affichés en jeu et sur l'écran de fin.
 - **Interface** : écran de départ (Jouer, Instructions, Quitter), compte à rebours 3-2-1, menu pause (Continuer, Recommencer, Quitter) et écran Game Over.
@@ -24,14 +25,15 @@ Amy court à travers une gare abandonnée que la forêt a reprise : elle doit é
 |---|---|
 | Changer de voie | ← / → ou A / D |
 | Sauter | ↑ / W / Espace |
-| Rouler | ↓ / S |
+| Rouler (au sol) | ↓ / S |
+| Redescendre vite (en l'air) | ↓ / S |
 | Pause | Échap |
 
 ## Scripts
 
 | Script | Rôle |
 |---|---|
-| `PlayerMovement.cs` | Déplacement sur deux voies, saut, roulade, vitesse des animations |
+| `PlayerMovement.cs` | Déplacement sur deux voies, saut, redescente rapide, roulade, vitesse des animations |
 | `PlayerCollision.cs` | Obstacles, chocs, ralentissement, vitesse par paliers, score, mort et Game Over |
 | `CameraFollow.cs` | Caméra qui suit la course et se rapproche après un choc |
 | `TileManager.cs` | Création du décor à l'infini devant le joueur et suppression derrière lui |
