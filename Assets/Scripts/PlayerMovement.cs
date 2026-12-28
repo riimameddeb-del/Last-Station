@@ -14,6 +14,8 @@ public class PlayerMovement : MonoBehaviour
     public float jumpForce = 8f;
     public float gravity = -20f;
     public float jumpAnimSpeed = 1f;       // fixe
+    public float fallMultiplier = 2f;      // gravité plus forte en redescente (1 = normal, 2 = redescend 2 fois plus fort)
+    public float fastDropSpeed = 20f;      // flèche bas en l'air : Amy redescend tout de suite à cette vitesse
 
     [Header("Roulade")]
     public float rollDuration = 0.8f;
@@ -97,7 +99,13 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            velocity.y += gravity * Time.deltaTime;
+            // Flèche bas en l'air : redescente immédiate (comme dans Subway Surfers)
+            if (rollPressed && velocity.y > -fastDropSpeed)
+                velocity.y = -fastDropSpeed;
+
+            // En montée : gravité normale. En redescente : gravité plus forte.
+            float g = velocity.y < 0f ? gravity * fallMultiplier : gravity;
+            velocity.y += g * Time.deltaTime;
         }
 
         // Déplacement vers le centre exact de la voie choisie
